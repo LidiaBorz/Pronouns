@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pronouns (A1) — Тренажёр · 5 упражнений</title>
+<style>
+    :root {
+        --blue: #4a7cb8;
+        --blue-light: #d6e4f5;
+        --blue-pale: #eef4fb;
+        --blue-deep: #2c5282;
+        --cream: #ffffff;
+        --ink: #263445;
+        --success: #2f9e6e;
+        --success-bg: #e7f7ef;
+        --danger: #d64545;
+        --danger-bg: #fdecec;
+        --orange: #f5872c;
+        --orange-soft: #fef2e5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        font-family: 'Segoe UI', 'Trebuchet MS', Tahoma, Arial, sans-serif;
+        background-color: var(--blue-pale);
+        background-image:
+            radial-gradient(circle at 10% 15%, rgba(74, 124, 184, 0.12) 0%, transparent 50%),
+            radial-gradient(circle at 90% 85%, rgba(245, 135, 44, 0.08) 0%, transparent 50%),
+            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.65) 0%, transparent 70%);
+        color: var(--ink);
+        line-height: 1.7;
+        margin: 0;
+        padding: 30px 15px;
+        min-height: 100vh;
+    }
+
+    .container { max-width: 820px; margin: 0 auto; }
+
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+        background: linear-gradient(135deg, #1a2f4a 0%, #2c5282 48%, #4a7cb8 100%);
+        color: #fff;
+        padding: 35px 25px;
+        border-radius: 18px;
+        box-shadow: 0 12px 30px rgba(26, 47, 74, 0.28);
+        position: relative;
+        overflow: hidden;
+        border: 3px solid #2c5282;
+    }
+
+    header::before {
+        content: "👤";
+        position: absolute;
+        font-size: 220px;
+        opacity: 0.07;
+        top: -70px;
+        right: -20px;
+        transform: rotate(-12deg);
+    }
+
+    header::after {
+        content: "";
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 5px;
+        background: repeating-linear-gradient(90deg, var(--orange) 0, var(--orange) 18px, transparent 18px, transparent 36px);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 1.5px;
+        font-weight: 800;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    header .subtitle {
+        margin: 12px 0 0;
+        font-size: 15px;
+        color: #cfe0f5;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 1;
+    }
+
+    header .route {
+        margin-top: 15px;
+        font-size: 13px;
+        letter-spacing: 2px;
+        color: #ffb877;
+        font-weight: 700;
+        position: relative;
+        z-index: 1;
+    }
+
+    .task-card {
+        background: var(--cream);
+        border-radius: 16px;
+        padding: 26px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 18px rgba(44, 82, 130, 0.10);
+        border: 2px solid #dbe7f5;
+        border-left: 6px solid var(--blue);
+        position: relative;
+    }
+
+    .task-card::before {
+        content: attr(data-icon);
+        position: absolute;
+        top: 12px; right: 18px;
+        font-size: 26px;
+        opacity: 0.35;
+    }
+
+    .task-title {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: var(--blue-deep);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: 0.3px;
+        border-bottom: 3px solid #e2ecf7;
+        padding-bottom: 12px;
+    }
+
+    .task-instruction {
+        font-size: 15px;
+        color: #4a5d75;
+        margin: 15px 0 20px;
+        padding-left: 15px;
+        border-left: 4px solid var(--blue-light);
+    }
+
+    .task-instruction .form-note {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--blue-deep);
+        background: #f0f6fd;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border-left: 4px solid var(--blue);
+    }
+
+    .question-block {
+        margin-bottom: 22px;
+        padding-bottom: 18px;
+        border-bottom: 2px dashed #e2ecf7;
+        position: relative;
+    }
+
+    .question-block:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .question-text {
+        font-size: 16px;
+        margin-bottom: 12px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 2.2; /* Чтобы поля ввода не наезжали на текст */
+    }
+
+    /* Компактное поле ввода, встроенное в текст */
+    input[type="text"] {
+        display: inline-block;
+        width: 140px;
+        padding: 6px 10px;
+        border: 2px solid #cfdff0;
+        border-radius: 8px;
+        font-size: 16px;
+        font-family: inherit;
+        background-color: #fafcff;
+        transition: all 0.25s;
+        outline: none;
+        color: var(--ink);
+        text-align: center;
+        margin: 0 4px;
+        vertical-align: middle;
+    }
+
+    input[type="text"]:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px rgba(74, 124, 184, 0.15);
+        background-color: #fff;
+    }
+
+    input[type="text"].correct {
+        border-color: var(--success);
+        background-color: var(--success-bg);
+        color: var(--success);
+        font-weight: 700;
+    }
+
+    input[type="text"].incorrect {
+        border-color: var(--danger);
+        background-color: var(--danger-bg);
+    }
+
+    .input-group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 8px;
+    }
+
+    button.check-btn {
+        padding: 9px 20px;
+        background: linear-gradient(135deg, #4a7cb8 0%, #2c5282 100%);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.25s;
+        font-weight: 700;
+        font-family: inherit;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        box-shadow: 0 4px 10px rgba(44, 82, 130, 0.22);
+    }
+
+    button.check-btn:hover:not(:disabled) {
+        background: linear-gradient(135deg, #5a8cc8 0%, #36618f 100%);
+        box-shadow: 0 6px 16px rgba(44, 82, 130, 0.35);
+        transform: translateY(-2px);
+    }
+
+    button.check-btn:disabled {
+        background: #d3dde8;
+        color: #93a3b5;
+        cursor: default;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .hint-box {
+        margin-top: 12px;
+        padding: 12px 18px 12px 48px;
+        border-radius: 10px;
+        font-size: 14px;
+        display: none;
+        animation: fadeIn 0.35s ease;
+        position: relative;
+    }
+
+    .hint-box::before {
+        position: absolute;
+        left: 16px; top: 50%;
+        transform: translateY(-50%);
+        font-size: 18px;
+    }
+
+    .hint-box.hint-1 {
+        background-color: #f0f6fd;
+        color: #35597f;
+        border-left: 5px solid #7aa9d8;
+    }
+    .hint-box.hint-1::before { content: "💡"; }
+
+    .hint-box.hint-2 {
+        background-color: #e6f0fb;
+        color: #2c5282;
+        border-left: 5px solid #4a7cb8;
+    }
+    .hint-box.hint-2::before { content: "📘"; }
+
+    .hint-box.answer {
+        background-color: var(--success-bg);
+        color: var(--success);
+        border-left: 5px solid var(--success);
+        font-weight: 700;
+    }
+    .hint-box.answer::before { content: "✅"; }
+
+    .feedback {
+        margin-top: 10px;
+        font-weight: 700;
+        font-size: 14px;
+        display: none;
+        padding-left: 5px;
+    }
+
+    .feedback.correct { color: var(--success); display: block; }
+    .feedback.incorrect { color: var(--danger); display: block; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .example {
+        background: #f0f6fd;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #35597f;
+        border: 2px dashed #b9d0ea;
+        position: relative;
+    }
+    .example::before { content: "📌 "; font-size: 14px; }
+    .example b { color: var(--blue-deep); }
+
+    .route-divider {
+        text-align: center;
+        margin: 10px 0 30px;
+        color: #b9d0ea;
+        font-size: 18px;
+        letter-spacing: 8px;
+        opacity: 0.9;
+    }
+
+    .results-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f4f9ff 100%);
+        border: 3px solid #cfdff0;
+        border-radius: 18px;
+        padding: 35px 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(44, 82, 130, 0.14);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .results-card::before {
+        content: "🏆";
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        font-size: 50px;
+        opacity: 0.12;
+    }
+
+    .results-title {
+        font-size: 24px;
+        color: var(--blue-deep);
+        margin: 0 0 10px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+    }
+
+    .results-subtitle {
+        font-size: 15px;
+        color: #7a8ea5;
+        margin-bottom: 25px;
+    }
+
+    .results-summary {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+
+    .summary-item {
+        flex: 1;
+        min-width: 140px;
+        background: #f0f6fd;
+        padding: 20px 15px;
+        border-radius: 12px;
+        border-left: 5px solid #7aa9d8;
+        text-align: center;
+    }
+
+    .summary-item.highlight {
+        background: linear-gradient(135deg, #e6f0fb 0%, #f4f9ff 100%);
+        border-left: 5px solid var(--blue);
+    }
+
+    .summary-item .number {
+        font-size: 34px;
+        font-weight: 800;
+        color: var(--blue-deep);
+        line-height: 1;
+    }
+
+    .summary-item .label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #7a8ea5;
+        margin-top: 8px;
+        font-weight: 700;
+    }
+
+    .report-section { margin-top: 25px; }
+
+    .report-section h3 {
+        color: var(--blue-deep);
+        font-size: 17px;
+        margin-bottom: 12px;
+        border-bottom: 2px dotted #cfdff0;
+        padding-bottom: 8px;
+    }
+
+    .report-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .report-list li {
+        padding: 10px 16px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        font-size: 14px;
+        border-left: 4px solid #d3dde8;
+        background: #f8fbfe;
+    }
+
+    .report-list li.problem {
+        border-left-color: var(--danger);
+        background: var(--danger-bg);
+    }
+
+    .report-list li.hint-used {
+        border-left-color: var(--orange);
+        background: var(--orange-soft);
+    }
+
+    .report-list li b { color: var(--blue-deep); }
+
+    .report-empty {
+        color: #9aa9ba;
+        font-style: italic;
+        font-size: 14px;
+    }
+
+    .share-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 14px 30px;
+        background: linear-gradient(135deg, #f5872c 0%, #e06a0d 100%);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.25s;
+        font-weight: 700;
+        font-family: inherit;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        box-shadow: 0 4px 12px rgba(245, 135, 44, 0.35);
+    }
+
+    .share-btn:hover {
+        background: linear-gradient(135deg, #ff9a44 0%, #ee7716 100%);
+        box-shadow: 0 6px 18px rgba(245, 135, 44, 0.5);
+        transform: translateY(-2px);
+    }
+
+    .copy-notice {
+        display: none;
+        margin-top: 12px;
+        padding: 12px 18px;
+        background: var(--success-bg);
+        color: var(--success);
+        border-left: 5px solid var(--success);
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+        header h1 { font-size: 20px; }
+        header .route { font-size: 11px; letter-spacing: 2px; }
+        .task-card { padding: 20px; }
+        .task-title { font-size: 17px; }
+        button.check-btn { width: 100%; }
+        .task-card::before { display: none; }
+        .results-card { padding: 20px; }
+        .summary-item .number { font-size: 24px; }
+        .summary-item { min-width: 100px; padding: 15px 10px; }
+        
+        input[type="text"] {
+            width: 120px;
+            font-size: 15px;
+            padding: 5px 8px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>👤 PRONOUNS (A1) 👤</h1>
+        <p class="subtitle">Местоимения · 5 упражнений · Subject / Object / Possessive</p>
+        <div class="route">— SUBJECT ▸ OBJECT ▸ POSSESSIVE —</div>
+    </header>
+
+    <!-- ============ УПРАЖНЕНИЕ 1: ЛИЧНЫЕ (SUBJECT) ============ -->
+    <div class="task-card" data-icon="🟠">
+        <div class="task-title">1️⃣ Упражнение 1: Личные местоимения (Subject)</div>
+        <div class="task-instruction">
+            Замени выделенное существительное на правильное <b>личное местоимение</b> (I, you, he, she, it, we, they).
+            <span class="form-note">💡 Пример: <b>Tom</b> is a student. → <b>He</b> is a student.</span>
+        </div>
+        <div class="example">
+            <b>Пример:</b> <b>Mary</b> is my sister. → <b>She</b> is my sister.
+        </div>
+
+        <div class="question-block" data-answer="He" data-topic="личные местоимения (Subject)">
+            <div class="question-text">1. <b>Tom</b> is a student. → <input type="text" placeholder="..."> is a student.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: Том — это мужчина (единственное число).</div>
+            <div class="hint-box hint-2">Подсказка 2: Для мужчины используем He.</div>
+            <div class="hint-box answer">Ответ: He</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="We" data-topic="личные местоимения (Subject)">
+            <div class="question-text">2. <b>Anna and I</b> are friends. → <input type="text" placeholder="..."> are friends.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "Anna and I" — это мы с кем-то (множественное число).</div>
+            <div class="hint-box hint-2">Подсказка 2: Используем We.</div>
+            <div class="hint-box answer">Ответ: We</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="It" data-topic="личные местоимения (Subject)">
+            <div class="question-text">3. <b>The book</b> is red. → <input type="text" placeholder="..."> is red.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "The book" — неодушевлённый предмет (единственное число).</div>
+            <div class="hint-box hint-2">Подсказка 2: Для предметов используем It.</div>
+            <div class="hint-box answer">Ответ: It</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="They" data-topic="личные местоимения (Subject)">
+            <div class="question-text">4. <b>My mother and father</b> are here. → <input type="text" placeholder="..."> are here.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: Мама и папа — это двое людей (множественное число).</div>
+            <div class="hint-box hint-2">Подсказка 2: Используем They.</div>
+            <div class="hint-box answer">Ответ: They</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="You" data-topic="личные местоимения (Subject)">
+            <div class="question-text">5. <b>You and John</b> are late. → <input type="text" placeholder="..."> are late.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "You and John" — это ты и кто-то ещё (множественное число).</div>
+            <div class="hint-box hint-2">Подсказка 2: Местоимение You может означать и "ты", и "вы".</div>
+            <div class="hint-box answer">Ответ: You</div>
+            <div class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="route-divider">◆ ◆ ◆</div>
+
+    <!-- ============ УПРАЖНЕНИЕ 2: ОБЪЕКТНЫЕ (OBJECT) ============ -->
+    <div class="task-card" data-icon="🔴">
+        <div class="task-title">2️⃣ Упражнение 2: Объектные местоимения (Object)</div>
+        <div class="task-instruction">
+            Замени выделенные слова на правильное <b>объектное местоимение</b> (me, you, him, her, it, us, them).
+            <span class="form-note">💡 Пример: I love <b>my dog</b>. → I love <b>it</b>.</span>
+        </div>
+        <div class="example">
+            <b>Пример:</b> Can you help <b>John</b>? → Can you help <b>him</b>?
+        </div>
+
+        <div class="question-block" data-answer="it" data-topic="объектные местоимения (Object)">
+            <div class="question-text">1. I love <b>my dog</b>. I love <input type="text" placeholder="..."> .</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "My dog" — это животное (единственное число).</div>
+            <div class="hint-box hint-2">Подсказка 2: Для животных используем it.</div>
+            <div class="hint-box answer">Ответ: it</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="us" data-topic="объектные местоимения (Object)">
+            <div class="question-text">2. Can you help <b>my brother and me</b>? Can you help <input type="text" placeholder="..."> ?</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "My brother and me" — это мы (нас).</div>
+            <div class="hint-box hint-2">Подсказка 2: Объектная форма от "we" — это us.</div>
+            <div class="hint-box answer">Ответ: us</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="him" data-topic="объектные местоимения (Object)">
+            <div class="question-text">3. She is talking to <b>John</b>. She is talking to <input type="text" placeholder="..."> .</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "John" — мужчина (единственное число).</div>
+            <div class="hint-box hint-2">Подсказка 2: Объектная форма от "he" — это him.</div>
+            <div class="hint-box answer">Ответ: him</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="you" data-topic="объектные местоимения (Object)">
+            <div class="question-text">4. I bought this gift for <b>you and Sarah</b>. I bought this gift for <input type="text" placeholder="..."> .</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "You and Sarah" — вы (двое).</div>
+            <div class="hint-box hint-2">Подсказка 2: Объектная форма от "you" — это you.</div>
+            <div class="hint-box answer">Ответ: you</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="us" data-topic="объектные местоимения (Object)">
+            <div class="question-text">5. Please listen to <b>Mary and me</b>. Please listen to <input type="text" placeholder="..."> .</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "Mary and me" — нас (мы).</div>
+            <div class="hint-box hint-2">Подсказка 2: Объектная форма от "we" — это us.</div>
+            <div class="hint-box answer">Ответ: us</div>
+            <div class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="route-divider">◆ ◆ ◆</div>
+
+    <!-- ============ УПРАЖНЕНИЕ 3: ПРИТЯЖАТЕЛЬНЫЕ (POSSESSIVE) ============ -->
+    <div class="task-card" data-icon="🟢">
+        <div class="task-title">3️⃣ Упражнение 3: Притяжательные прилагательные (Possessive)</div>
+        <div class="task-instruction">
+            Вставь правильное <b>притяжательное прилагательное</b> (my, your, his, her, its, our, their), чтобы показать, кому принадлежит предмет.
+            <span class="form-note">💡 Пример: I have a car. This is <b>my</b> car.</span>
+        </div>
+        <div class="example">
+            <b>Пример:</b> She loves <b>her</b> cat.
+        </div>
+
+        <div class="question-block" data-answer="my" data-topic="притяжательные (Possessive)">
+            <div class="question-text">1. I have a new phone. This is <input type="text" placeholder="..."> phone.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "I" (я) — значит, телефон мой.</div>
+            <div class="hint-box hint-2">Подсказка 2: Притяжательное от "I" — my.</div>
+            <div class="hint-box answer">Ответ: my</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="her" data-topic="притяжательные (Possessive)">
+            <div class="question-text">2. She loves <input type="text" placeholder="..."> cat very much.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "She" (она) — значит, кошка её.</div>
+            <div class="hint-box hint-2">Подсказка 2: Притяжательное от "she" — her.</div>
+            <div class="hint-box answer">Ответ: her</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="Our" data-topic="притяжательные (Possessive)">
+            <div class="question-text">3. We live in a big house. <input type="text" placeholder="..."> house is big.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "We" (мы) — значит, дом наш.</div>
+            <div class="hint-box hint-2">Подсказка 2: Притяжательное от "we" — our.</div>
+            <div class="hint-box answer">Ответ: Our</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="Their" data-topic="притяжательные (Possessive)">
+            <div class="question-text">4. The boys play football. <input type="text" placeholder="..."> team is good.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "The boys" (мальчики) — значит, команда их.</div>
+            <div class="hint-box hint-2">Подсказка 2: Притяжательное от "they" — their.</div>
+            <div class="hint-box answer">Ответ: Their</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="your" data-topic="притяжательные (Possessive)">
+            <div class="question-text">5. You should wash <input type="text" placeholder="..."> hands.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "You" (ты) — значит, руки твои.</div>
+            <div class="hint-box hint-2">Подсказка 2: Притяжательное от "you" — your.</div>
+            <div class="hint-box answer">Ответ: your</div>
+            <div class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="route-divider">◆ ◆ ◆</div>
+
+    <!-- ============ УПРАЖНЕНИЕ 4: ОБЪЕКТНЫЕ + ПРИТЯЖАТЕЛЬНЫЕ ============ -->
+    <div class="task-card" data-icon="🟡">
+        <div class="task-title">4️⃣ Упражнение 4: Объектные и Притяжательные</div>
+        <div class="task-instruction">
+            Смешанное задание. Впиши правильное местоимение. Внимательно читай смысл: <b>кому?</b> (объектное) или <b>чей?</b> (притяжательное).
+            <span class="form-note">💡 Пример: This is my friend. I know <b>him</b> (объектное). This is <b>her</b> bag (притяжательное).</span>
+        </div>
+        <div class="example">
+            <b>Пример:</b> I like <b>her</b> (её), and she likes <b>me</b> (меня).
+        </div>
+
+        <div class="question-block" data-answer="him" data-topic="смешанные: объектные и притяжательные">
+            <div class="question-text">1. This is my friend. I know <input type="text" placeholder="..."> very well. (объектное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "I know..." — кого? (друг — мужчина).</div>
+            <div class="hint-box hint-2">Подсказка 2: Объектная форма от "he" — him.</div>
+            <div class="hint-box answer">Ответ: him</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="Their" data-topic="смешанные: объектные и притяжательные">
+            <div class="question-text">2. They are my parents. <input type="text" placeholder="..."> names are Tom and Alice. (притяжательное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "They" — значит, имена чьи? Их.</div>
+            <div class="hint-box hint-2">Подсказка 2: Притяжательное от "they" — their.</div>
+            <div class="hint-box answer">Ответ: Their</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="me" data-topic="смешанные: объектные и притяжательные">
+            <div class="question-text">3. Can you give <input type="text" placeholder="..."> a pen, please? (объектное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "Give..." — кому? (мне).</div>
+            <div class="hint-box hint-2">Подсказка 2: Объектная форма от "I" — me.</div>
+            <div class="hint-box answer">Ответ: me</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="her" data-topic="смешанные: объектные и притяжательные">
+            <div class="question-text">4. She lost <input type="text" placeholder="..."> keys yesterday. (притяжательное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "She" — ключи чьи? Её.</div>
+            <div class="hint-box hint-2">Подсказка 2: Притяжательное от "she" — her.</div>
+            <div class="hint-box answer">Ответ: her</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="us" data-topic="смешанные: объектные и притяжательные">
+            <div class="question-text">5. We saw them, and they saw <input type="text" placeholder="..."> . (объектное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "they saw..." — кого? (нас).</div>
+            <div class="hint-box hint-2">Подсказка 2: Объектная форма от "we" — us.</div>
+            <div class="hint-box answer">Ответ: us</div>
+            <div class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="route-divider">◆ ◆ ◆</div>
+
+    <!-- ============ УПРАЖНЕНИЕ 5: ВСЕ ВИДЫ ============ -->
+    <div class="task-card" data-icon="🌟">
+        <div class="task-title">5️⃣ Упражнение 5: Все виды местоимений</div>
+        <div class="task-instruction">
+            Финальное испытание! Впиши правильное местоимение, опираясь на контекст предложения.
+            <span class="form-note">💡 Подсказка: Определи, нужно ли местоимение-подлежащее (кто?), объект (кого?) или притяжательное (чей?).</span>
+        </div>
+        <div class="example">
+            <b>Пример:</b> <b>He</b> is my brother. I love <b>him</b>. This is <b>his</b> car.
+        </div>
+
+        <div class="question-block" data-answer="She" data-topic="все виды местоимений">
+            <div class="question-text">1. <input type="text" placeholder="..."> is my sister.</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: Нужно личное местоимение (кто? — сестра).</div>
+            <div class="hint-box hint-2">Подсказка 2: Для женщины (единственное число) — She.</div>
+            <div class="hint-box answer">Ответ: She</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="your" data-topic="все виды местоимений">
+            <div class="question-text">2. I don't have a pen. Can you give me <input type="text" placeholder="..."> pen? (притяжательное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: Ты даёшь мне ручку. Чья она? Твоя.</div>
+            <div class="hint-box hint-2">Подсказка 2: Притяжательное от "you" — your.</div>
+            <div class="hint-box answer">Ответ: your</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="them" data-topic="все виды местоимений">
+            <div class="question-text">3. We invited <input type="text" placeholder="..."> to the party. (объектное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "We invited..." — кого? (их).</div>
+            <div class="hint-box hint-2">Подсказка 2: Объектная форма от "they" — them.</div>
+            <div class="hint-box answer">Ответ: them</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="Our" data-topic="все виды местоимений">
+            <div class="question-text">4. <input type="text" placeholder="..."> school is very old. (притяжательное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: Школа принадлежит нам.</div>
+            <div class="hint-box hint-2">Подсказка 2: Притяжательное от "we" — Our.</div>
+            <div class="hint-box answer">Ответ: Our</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="it" data-topic="все виды местоимений">
+            <div class="question-text">5. Do you like <input type="text" placeholder="..."> ? (объектное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: "Do you like..." — кого/что? (это/его).</div>
+            <div class="hint-box hint-2">Подсказка 2: Объектная форма от "it" — it.</div>
+            <div class="hint-box answer">Ответ: it</div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" data-answer="They" data-topic="все виды местоимений">
+            <div class="question-text">6. <input type="text" placeholder="..."> are good students. (личное)</div>
+            <div class="input-group"><button class="check-btn" onclick="checkAnswer(this)">Check</button></div>
+            <div class="hint-box hint-1">Подсказка: Кто они? (ученики — множественное число).</div>
+            <div class="hint-box hint-2">Подсказка 2: Личное местоимение для множественного числа — They.</div>
+            <div class="hint-box answer">Ответ: They</div>
+            <div class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- БЛОК РЕЗУЛЬТАТОВ -->
+    <div class="results-card" id="resultsCard">
+        <h2 class="results-title">📋 Твой отчёт</h2>
+        <p class="results-subtitle">Общий результат по пяти упражнениям.</p>
+
+        <div class="results-summary">
+            <div class="summary-item">
+                <div class="number" id="correctCount">0</div>
+                <div class="label">Правильно</div>
+            </div>
+            <div class="summary-item">
+                <div class="number" id="incorrectCount">0</div>
+                <div class="label">С ошибками</div>
+            </div>
+            <div class="summary-item highlight">
+                <div class="number" id="percentScore">0%</div>
+                <div class="label">Результат</div>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <h3>🔍 Задания, требующие внимания</h3>
+            <ul class="report-list" id="problemList">
+                <li class="report-empty">Пока нет данных. Пройди задания, и здесь появится разбор.</li>
+            </ul>
+        </div>
+
+        <div class="report-section">
+            <h3>📚 Темы для повторения</h3>
+            <ul class="report-list" id="topicList">
+                <li class="report-empty">Пока нет данных.</li>
+            </ul>
+        </div>
+
+        <button class="share-btn" onclick="shareResults()">📤 Поделиться с учителем</button>
+        <div class="copy-notice" id="copyNotice">✅ Отчёт скопирован! Вставь его в чат и отправь учителю.</div>
+    </div>
+
+</div>
+
+<script>
+    const attempts = new WeakMap();
+    const questionStats = new Map();
+
+    function normalizeAnswer(str) {
+        return str
+            .toLowerCase()
+            .trim()
+            .replace(/[.,!?]+$/g, '')
+            .replace(/[‘’`´']/g, '')
+            .replace(/-/g, ' ')
+            .replace(/,/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function isAnswerCorrect(userAnswer, correctVariants) {
+        const normalizedUser = normalizeAnswer(userAnswer);
+        return correctVariants.includes(normalizedUser);
+    }
+
+    function checkAnswer(button) {
+        const questionBlock = button.closest('.question-block');
+        const input = questionBlock.querySelector('input[type="text"]');
+        const feedback = questionBlock.querySelector('.feedback');
+        const hint1 = questionBlock.querySelector('.hint-1');
+        const hint2 = questionBlock.querySelector('.hint-2');
+        const answerHint = questionBlock.querySelector('.answer');
+
+        const answerAttr = questionBlock.getAttribute('data-answer');
+        const rawVariants = answerAttr.split('|').map(v => v.trim());
+        const correctVariants = rawVariants.map(v => normalizeAnswer(v));
+
+        const topic = questionBlock.getAttribute('data-topic') || 'Общая тема';
+        const questionText = questionBlock.querySelector('.question-text').textContent.trim().substring(0, 80);
+
+        if (!attempts.has(questionBlock)) {
+            attempts.set(questionBlock, 0);
+        }
+        let currentAttempts = attempts.get(questionBlock);
+
+        input.classList.remove('correct', 'incorrect');
+        feedback.classList.remove('correct', 'incorrect');
+        feedback.style.display = 'none';
+
+        hint1.style.display = 'none';
+        hint2.style.display = 'none';
+        answerHint.style.display = 'none';
+
+        const isCorrect = isAnswerCorrect(input.value, correctVariants);
+
+        if (isCorrect) {
+            input.classList.add('correct');
+            feedback.textContent = "✅ Отлично! Правильно.";
+            feedback.classList.add('correct');
+            input.disabled = true;
+            button.disabled = true;
+            button.textContent = 'Готово';
+
+            questionStats.set(questionBlock, {
+                topic: topic,
+                question: questionText,
+                attempts: currentAttempts + 1,
+                correct: true,
+                usedHints: currentAttempts > 0,
+                userAnswer: input.value
+            });
+
+            attempts.set(questionBlock, 0);
+            updateResults();
+        } else {
+            currentAttempts++;
+            attempts.set(questionBlock, currentAttempts);
+
+            input.classList.add('incorrect');
+            feedback.textContent = "❌ Неправильно. Попробуй еще раз.";
+            feedback.classList.add('incorrect');
+
+            if (currentAttempts === 1) {
+                hint1.style.display = 'block';
+            } else if (currentAttempts === 2) {
+                hint1.style.display = 'block';
+                hint2.style.display = 'block';
+            } else if (currentAttempts >= 3) {
+                hint1.style.display = 'block';
+                hint2.style.display = 'block';
+                answerHint.style.display = 'block';
+
+                const displayAnswer = rawVariants[0];
+                input.value = displayAnswer;
+                input.classList.remove('incorrect');
+                input.classList.add('correct');
+                input.disabled = true;
+                button.disabled = true;
+                button.textContent = 'Готово';
+                feedback.textContent = "👀 Правильный ответ показан выше.";
+                feedback.classList.remove('incorrect');
+                feedback.classList.add('correct');
+
+                questionStats.set(questionBlock, {
+                    topic: topic,
+                    question: questionText,
+                    attempts: currentAttempts,
+                    correct: false,
+                    usedHints: true,
+                    userAnswer: displayAnswer
+                });
+
+                updateResults();
+            }
+        }
+    }
+
+    function updateResults() {
+        const allQuestions = document.querySelectorAll('.question-block');
+        const totalQuestions = allQuestions.length;
+        let correct = 0;
+        let incorrect = 0;
+        const problems = [];
+        const topics = {};
+
+        allQuestions.forEach(q => {
+            if (questionStats.has(q)) {
+                const stat = questionStats.get(q);
+                if (stat.correct) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+                if (!stat.correct || stat.usedHints) {
+                    problems.push(stat);
+                }
+                if (!topics[stat.topic]) {
+                    topics[stat.topic] = { total: 0, errors: 0 };
+                }
+                topics[stat.topic].total++;
+                if (!stat.correct || stat.usedHints) {
+                    topics[stat.topic].errors++;
+                }
+            }
+        });
+
+        const percent = totalQuestions > 0 ? Math.round((correct / totalQuestions) * 100) : 0;
+
+        document.getElementById('correctCount').textContent = correct;
+        document.getElementById('incorrectCount').textContent = incorrect;
+        document.getElementById('percentScore').textContent = percent + '%';
+
+        const problemList = document.getElementById('problemList');
+        problemList.innerHTML = '';
+        if (problems.length === 0) {
+            problemList.innerHTML = '<li class="report-empty">Пока нет данных или все задания выполнены без ошибок. Отлично!</li>';
+        } else {
+            problems.forEach(p => {
+                const li = document.createElement('li');
+                li.className = p.correct ? 'hint-used' : 'problem';
+                const status = p.correct ? '⚠️ Использованы подсказки' : '❌ Не справился самостоятельно';
+                li.innerHTML = `<b>${status}</b> · ${p.topic}<br><small>${p.question}... · попыток: ${p.attempts}</small>`;
+                problemList.appendChild(li);
+            });
+        }
+
+        const topicList = document.getElementById('topicList');
+        topicList.innerHTML = '';
+        const topicEntries = Object.entries(topics).filter(([t, d]) => d.errors > 0);
+        if (topicEntries.length === 0) {
+            topicList.innerHTML = '<li class="report-empty">Все темы отработаны хорошо. Так держать!</li>';
+        } else {
+            topicEntries.forEach(([topic, data]) => {
+                const li = document.createElement('li');
+                li.className = 'problem';
+                li.innerHTML = `<b>${topic}</b> — ошибок: ${data.errors} из ${data.total}`;
+                topicList.appendChild(li);
+            });
+        }
+    }
+
+    function shareResults() {
+        const allQuestions = document.querySelectorAll('.question-block');
+        const totalQuestions = allQuestions.length;
+        let correct = 0;
+        let incorrect = 0;
+        const problems = [];
+        const topics = {};
+
+        allQuestions.forEach(q => {
+            if (questionStats.has(q)) {
+                const stat = questionStats.get(q);
+                if (stat.correct) correct++; else incorrect++;
+                if (!stat.correct || stat.usedHints) problems.push(stat);
+                if (!topics[stat.topic]) topics[stat.topic] = { total: 0, errors: 0 };
+                topics[stat.topic].total++;
+                if (!stat.correct || stat.usedHints) topics[stat.topic].errors++;
+            }
+        });
+
+        const percent = totalQuestions > 0 ? Math.round((correct / totalQuestions) * 100) : 0;
+
+        let report = '📋 PRONOUNS (A1) — ОТЧЁТ (5 упражнений)\n';
+        report += '=====================================\n\n';
+        report += `✅ Правильно: ${correct} из ${totalQuestions}\n`;
+        report += `❌ С ошибками: ${incorrect}\n`;
+        report += `📊 Результат: ${percent}%\n\n`;
+
+        report += '🔍 ЗАДАНИЯ, ТРЕБУЮЩИЕ ВНИМАНИЯ:\n';
+        report += '-------------------------------------\n';
+        if (problems.length === 0) {
+            report += 'Все задания выполнены без ошибок!\n';
+        } else {
+            problems.forEach((p, i) => {
+                const status = p.correct ? '⚠️ Использованы подсказки' : '❌ Не справился самостоятельно';
+                report += `${i + 1}. ${status}\n`;
+                report += `   Тема: ${p.topic}\n`;
+                report += `   Вопрос: ${p.question}...\n`;
+                report += `   Попыток: ${p.attempts}\n\n`;
+            });
+        }
+
+        report += '\n📚 ТЕМЫ ДЛЯ ПОВТОРЕНИЯ:\n';
+        report += '-------------------------------------\n';
+        const topicEntries = Object.entries(topics).filter(([t, d]) => d.errors > 0);
+        if (topicEntries.length === 0) {
+            report += 'Все темы отработаны хорошо.\n';
+        } else {
+            topicEntries.forEach(([topic, data]) => {
+                report += `• ${topic} — ошибок: ${data.errors} из ${data.total}\n`;
+            });
+        }
+
+        report += '\n=====================================\n';
+        report += 'Отправлено из Pronouns A1 Trainer ⚡';
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(report).then(() => {
+                showCopyNotice();
+            }).catch(() => {
+                fallbackCopy(report);
+            });
+        } else {
+            fallbackCopy(report);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            showCopyNotice();
+        } catch (e) {
+            alert('Не удалось скопировать. Пожалуйста, скопируй отчёт вручную.');
+        }
+        document.body.removeChild(textarea);
+    }
+
+    function showCopyNotice() {
+        const notice = document.getElementById('copyNotice');
+        notice.style.display = 'block';
+        setTimeout(() => {
+            notice.style.display = 'none';
+        }, 4000);
+    }
+
+    document.querySelectorAll('input[type="text"]').forEach(input => {
+        input.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const button = this.closest('.question-block').querySelector('.check-btn');
+                if (!button.disabled) {
+                    checkAnswer(button);
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
